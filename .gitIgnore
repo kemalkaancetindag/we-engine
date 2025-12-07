@@ -1,0 +1,89 @@
+############################
+# Build artifacts
+############################
+/build/
+/out/
+/bin/
+/lib/
+/dist/
+/CMakeFiles/
+/CMakeCache.txt
+/cmake_install.cmake
+/Makefile
+/install_manifest.txt
+
+############################
+# VS / VSCode / IDE stuff
+############################
+.vs/
+/*.sln
+/*.vcxproj
+/*.vcxproj.filters
+/*.vcxproj.user
+
+# CLion / JetBrains
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+############################
+# OS-specific junk
+############################
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+############################
+# Logs / temp
+############################
+*.log
+*.tmp
+*.temp
+
+############################
+# C/C++ compiled stuff
+############################
+*.obj
+*.o
+*.lo
+*.la
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+*.exe
+*.exp
+*.pdb
+*.idb
+
+############################
+# CMake FetchContent deps
+############################
+# SDL2, glad, etc. fetched into build/_deps – build is already ignored,
+# but keep this in case you ever change your build folder.
+/_deps/
+
+############################
+# Editor / engine specific
+############################
+# If you ever generate files into vendor/ at build-time, ignore them.
+# (Keep your own checked-in vendor files tracked.)
+vendor/**/build/
+vendor/**/bin/
+vendor/**/lib/
+
+############################
+# Assets cache (keep source assets)
+############################
+# We track /assets (source) but ignore any copied runtime assets under build/
+build/**/assets/
