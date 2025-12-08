@@ -16,6 +16,28 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(SDL2)
 
+FetchContent_Declare(
+    SDL2_ttf
+    GIT_REPOSITORY https://github.com/libsdl-org/SDL_ttf.git
+    GIT_TAG release-2.22.0
+)
+
+FetchContent_GetProperties(SDL2_ttf)
+
+if(NOT SDL2_ttf_POPULATED)
+    FetchContent_Populate(SDL2_ttf)
+    
+    message(STATUS "TTF SOURCE DIR ${sdl2_ttf_SOURCE_DIR}")
+
+    file(READ "${sdl2_ttf_SOURCE_DIR}/CMakeLists.txt" SDL_TTF_CMAKE)
+    string(REGEX REPLACE "cmake_minimum_required\\(VERSION [0-9.]+\\)"
+                         "cmake_minimum_required(VERSION 3.5)"
+                         SDL_TTF_CMAKE "${SDL_TTF_CMAKE}")
+    file(WRITE "${sdl2_ttf_SOURCE_DIR}/CMakeLists.txt" "${SDL_TTF_CMAKE}")
+
+    add_subdirectory(${sdl2_ttf_SOURCE_DIR} ${sdl2_ttf_BINARY_DIR})
+endif()
+
 
 add_executable(we_engine_editor
     src/main.cpp
@@ -25,6 +47,7 @@ add_executable(we_engine_editor
 target_link_libraries(we_engine_editor PRIVATE
     SDL2::SDL2
     SDL2::SDL2main
+    SDL2_ttf::SDL2_ttf
     opengl32        
 )
 

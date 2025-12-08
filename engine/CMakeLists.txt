@@ -37,3 +37,10 @@ add_custom_command(TARGET we_engine_editor POST_BUILD
             $<TARGET_FILE:SDL2::SDL2>
             $<TARGET_FILE_DIR:we_engine_editor>
 )
+
+
+add_custom_command(TARGET we_engine_editor POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${CMAKE_BINARY_DIR}/_deps/sdl2_ttf-build/Debug/SDL2_ttfd.dll"
+            $<TARGET_FILE_DIR:we_engine_editor>/SDL2_ttfd.dll
+)

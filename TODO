@@ -1,0 +1,6 @@
+watchexec `
+  -r `
+  -e cpp,hpp,h `
+  -w engine `
+  -w editor `
+  -- powershell -ExecutionPolicy Bypass -File .\dev_build_and_run.ps1

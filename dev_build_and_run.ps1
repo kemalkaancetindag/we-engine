@@ -6,10 +6,9 @@ if (-not (Test-Path $cacheFile)) {
         mkdir $buildDir | Out-Null
     }
     Push-Location $buildDir
-    cmake ..
+    cmake -DCMAKE_POLICY_VERSION_MINIMUM="3.5" ..
     Pop-Location
 }
-
 
 cmake --build $buildDir
 
